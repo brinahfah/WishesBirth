@@ -2344,3 +2344,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
     #ely-guide-character, #ely-guide-arrow { animation: none !important; }
 }
+
+/* TEST TEMPORAIRE : identifier les éléments intégrés */
+
+iframe,
+video,
+canvas,
+object,
+embed {
+    visibility: hidden !important;
+}
