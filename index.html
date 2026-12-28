@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Partagez vos vœux et vos messages pour célébrer un anniversaire.">
+
+    <title>Un anniversaire à célébrer</title>
+
+    <link rel="stylesheet" href="./CSS/accueil.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <script type="module" src="./JS/public/envoyer-souhait.js"></script>
+</head>
+
+<body>
+
+    <!-- Décorations -->
+    <div class="decoration decoration-one"></div>
+    <div class="decoration decoration-two"></div>
+    <div class="decoration decoration-three"></div>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            <span class="logo-symbol">✦</span>
+            <span>Un jour spécial</span>
+        </a>
+
+        <a href="#formulaire" class="header-link">
+            Écrire un message
+            <span>↗</span>
+        </a>
+    </header>
+
+    <main>
+
+        
+<!-- SECTION D'ACCUEIL -->
+<!-- SECTION D'ACCUEIL -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    UNE OCCASION PARTICULIÈRE
+                    <span class="eyebrow-line"></span>
+                </span>
+
+                <h1>
+                    Les plus beaux cadeaux
+                    sont parfois <span>les mots.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Un anniversaire est une belle occasion de partager
+                    de l'amour, de la joie et de belles pensées.
+                    Laisse un petit mot pour rendre cette journée encore
+                    plus spéciale.
+                </p>
+
+                <a href="#formulaire" class="primary-button">
+                    Écrire mon message
+                    <span>→</span>
+                </a>
+
+                <div class="hero-note">
+                    <span>✦</span>
+                    Quelques mots peuvent illuminer une journée.
+                </div>
+
+            </div>
+
+    <!-- GALERIE DE TROIS PHOTOS EN ÉVENTAIL -->
+    <div class="fan-gallery">
+
+        <span class="gallery-decoration decoration-star-one">✦</span>
+        <span class="gallery-decoration decoration-star-two">✧</span>
+        <span class="gallery-decoration decoration-star-three">✦</span>
+
+        <div class="photo-fan">
+
+            <div class="photo-card photo-left">
+                <img
+                    src="./IMAGES/Anniversaire glamour, nouveau chapitre (1).png"
+                    alt="Première photo souvenir"
+                >
+            </div>
+
+            <div class="photo-card photo-center">
+                <img
+                    src="./IMAGES/Birthday Glow_ A New Chapter (1).png"
+                    alt="Deuxième photo souvenir"
+                >
+            </div>
+
+            <div class="photo-card photo-right">
+                <img
+                    src="./IMAGES/Souffle d’anniversaire, nouveau chapitre.png"
+                    alt="Troisième photo souvenir"
+                >
+            </div>
+
+        </div>
+
+        <p class="gallery-caption">
+            <span>♡</span>
+            Des instants précieux à garder
+            <span>♡</span>
+        </p>
+
+    </div>
+
+</section>
+
+
+            <!-- ENVELOPPE CSS -->
+            <div class="envelope-area">
+
+                <div class="envelope-glow"></div>
+
+                <div class="envelope">
+
+                    <div class="envelope-letter">
+                        <span class="letter-star">✦</span>
+                        <span class="letter-text">Pour toi</span>
+                        <span class="letter-heart">♡</span>
+                    </div>
+
+                    <div class="envelope-back"></div>
+
+                    <div class="envelope-flap"></div>
+
+                    <div class="envelope-front"></div>
+
+                    <div class="envelope-seal">✦</div>
+
+                </div>
+
+                <span class="floating-star star-one">✦</span>
+                <span class="floating-star star-two">✧</span>
+                <span class="floating-star star-three">✦</span>
+
+                <p class="envelope-caption">
+                    Une petite attention, un grand souvenir.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION FORMULAIRE -->
+        <section class="form-section" id="formulaire">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    TON PETIT MOT
+                    <span class="eyebrow-line"></span>
+                </span>
+
+                <h2>Un message venu du cœur</h2>
+
+                <p>
+                    Prends un instant pour écrire quelques mots,
+                    un souhait ou une jolie prière.
+                </p>
+
+            </div>
+
+            <div class="form-card">
+
+                <div class="form-top-decoration">
+                    <span>✦</span>
+                    <span>✧</span>
+                    <span>✦</span>
+                </div>
+
+                <form id="formulaire-souhait">
+
+                    <div class="form-intro">
+                        <span class="form-icon">✉</span>
+                        <div>
+                            <h3>Ta lettre</h3>
+                            <p>Les champs marqués d'un * sont obligatoires.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="nom">Nom *</label>
+                            <input
+                                type="text"
+                                id="nom"
+                                name="nom"
+                                placeholder="Ton nom"
+                                maxlength="100"
+                                autocomplete="family-name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prenom">Prénom *</label>
+                            <input
+                                type="text"
+                                id="prenom"
+                                name="prenom"
+                                placeholder="Ton prénom"
+                                maxlength="100"
+                                autocomplete="given-name"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telephone">Numéro de téléphone *</label>
+
+                        <input
+                            type="tel"
+                            id="telephone"
+                            name="telephone"
+                            placeholder="+33123456789"
+                            maxlength="16"
+                            autocomplete="tel"
+                            required
+                        >
+
+                        <small>
+                            Indique ton numéro avec l'indicatif international,
+                            par exemple +33 ou +241.
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Ton message *</label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="Écris ici tes vœux, tes pensées ou ta prière..."
+                            maxlength="2000"
+                            rows="6"
+                            required
+                        ></textarea>
+
+                        <div class="message-footer">
+                            <small>Un message sincère, à ton image.</small>
+                            <span id="compteur">0 / 2000</span>
+                        </div>
+                    </div>
+
+                    <div class="privacy-notice">
+
+                        <span class="privacy-icon">♧</span>
+
+                        <p>
+                            Tes informations seront utilisées uniquement
+                            pour identifier ton message et gérer ce livre
+                            d'or. Consulte notre
+                            <a href="./politique-confidentialite.html"
+                               target="_blank">
+                                politique de confidentialité
+                            </a>.
+                        </p>
+
+                    </div>
+
+                    <div class="form-group privacy-check">
+                        <label class="checkbox-label">
+                            <input
+                                type="checkbox"
+                                id="lecture-confidentialite"
+                                required
+                            >
+
+                            <span>
+                                J'ai pris connaissance de la politique
+                                de confidentialité.
+                            </span>
+                        </label>
+                    </div>
+
+                    <button type="submit" id="bouton-envoi"
+                            class="submit-button">
+
+                        <span class="button-text">Envoyer mon message</span>
+                        <span class="button-arrow">→</span>
+
+                    </button>
+
+                    <p id="message-erreur" class="form-feedback"
+                       role="alert" aria-live="polite"></p>
+
+                </form>
+
+                <!-- CONFIRMATION APRÈS ENVOI -->
+                <div id="confirmation" class="confirmation hidden"
+                     aria-live="polite">
+
+                    <div class="confirmation-icon">✦</div>
+
+                    <span class="eyebrow">MESSAGE TRANSMIS</span>
+
+                    <h3>Merci pour tes jolis mots !</h3>
+
+                    <p>
+                        Ton message a bien été envoyé.
+                        Il fera désormais partie de ce joli souvenir.
+                    </p>
+
+                    <div class="preview-card">
+
+                        <div class="preview-card-header">
+                            <span>UN PETIT MOT POUR TOI</span>
+                            <span>✦</span>
+                        </div>
+
+                        <p id="confirmation-message"></p>
+
+                        <div class="preview-card-footer">
+                            <span id="confirmation-auteur"></span>
+                            <span id="confirmation-date"></span>
+                        </div>
+
+                    </div>
+
+                    <button type="button" id="nouveau-message"
+                            class="secondary-button">
+                        Retour à l'accueil
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+            <footer class="main-footer">
+
+            <div class="footer-content">
+
+                <!-- LOGO -->
+                <div class="footer-brand">
+
+                    <div class="logo-orb">
+                        <img
+                            src="IMAGES/Monogramme calligraphique doré sur noir.png"
+                            alt="Logo ELY&BRI"
+                            class="footer-logo"
+                        >
+                    </div>
+
+                    <h2>ELY&BRI</h2>
+
+                    <p class="brand-description">
+                        S'amuser en créant 
+                    </p>
+
+                </div>
+
+                <!-- CONTACT -->
+                <div class="footer-section">
+
+                    <h3>CONTACT</h3>
+
+                    <a href="https://mail.google.com/mail/u/0/#inbox">
+                        ✉ ebikie4@gmail.com
+                    </a>
+
+                    <a href="https://github.com/brinahfah"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                        ♧ GitHub
+                    </a>
+
+                </div>
+
+                <!-- SIGNATURE -->
+                <div class="footer-signature">
+
+                    <p class="signature-text">
+                        Créé avec passion
+                    </p>
+
+                    <span class="signature-name">
+                        ELY&BRI
+                    </span>
+
+                    <p class="signature-date">
+                        Design • Créativité • Animation
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- SEPARATEUR -->
+            <div class="footer-line"></div>
+
+            <!-- COPYRIGHT -->
+            <div class="footer-bottom">
+
+                <p>© 2026 ELY&BRI — Tous droits réservés.</p>
+
+                <p>Fait avec ♡ et beaucoup de créativité.</p>
+
+            </div>
+
+        </footer>
+
+</body>
+</html>
