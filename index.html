@@ -71,6 +71,10 @@
                     <span>→</span>
                 </a>
 
+                <button type="button" id="ely-guide-launch" class="guide-link" aria-controls="ely-guide" aria-expanded="false">
+                    ✦ Comment laisser un message ?
+                </button>
+
                 <div class="hero-note">
                     <span>✦</span>
                     Quelques mots peuvent illuminer une journée.
@@ -120,8 +124,8 @@
 
 </section>
 
-
-            <!-- ENVELOPPE CSS -->
+        <!-- SECTION ENVELOPPE : conservée, dans sa propre section -->
+        <section class="envelope-section" aria-label="Une petite attention">
             <div class="envelope-area">
 
                 <div class="envelope-glow"></div>
@@ -153,7 +157,6 @@
                 </p>
 
             </div>
-
         </section>
 
         <!-- SECTION FORMULAIRE -->
@@ -187,11 +190,19 @@
                 <form id="formulaire-souhait">
 
                     <div class="form-intro">
+
                         <span class="form-icon">✉</span>
+
                         <div>
-                            <h3>Ta lettre</h3>
-                            <p>Les champs marqués d'un * sont obligatoires.</p>
+                            <span class="register-reference">
+                                LIVRE D'OR • UN JOUR SPÉCIAL
+                            </span>
+
+                            <h3>Des mots pour faire sourire le coeur</h3>
+
+                            <p>Des vœux, des prières et des mots remplis d'affection.</p>
                         </div>
+
                     </div>
 
                     <div class="form-row">
@@ -414,13 +425,15 @@
             <!-- COPYRIGHT -->
             <div class="footer-bottom">
 
-                <p>© 2026 ELY&BRI — Tous droits réservés.</p>
+                <p>© <span id="annee"></span> ELY&BRI — Tous droits réservés.</p>
 
                 <p>Fait avec ♡ et beaucoup de créativité.</p>
 
             </div>
 
         </footer>
+
+<script src="./JS/public/guide-elybri.js" defer></script>
 
 </body>
 </html>

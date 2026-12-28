@@ -13,7 +13,10 @@ const SUPABASE_URL = "https://dsxtrjtvvirsbceyfhkc.supabase.co";
 // Clé publique Supabase
 const SUPABASE_KEY = "sb_publishable_97-bX0Kv9ENNXuUOFFNEgA_8OuzNZh8";
 
-// Création du client Supabase
+// ==========================================
+// CLIENT ADMINISTRATEUR
+// ==========================================
+
 export const supabase = createClient(
     SUPABASE_URL,
     SUPABASE_KEY,
@@ -22,6 +25,22 @@ export const supabase = createClient(
             autoRefreshToken: true,
             persistSession: true,
             detectSessionInUrl: true
+        }
+    }
+);
+
+// ==========================================
+// CLIENT PUBLIC
+// ==========================================
+
+export const supabasePublic = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+        auth: {
+            autoRefreshToken: false,
+            persistSession: false,
+            detectSessionInUrl: false
         }
     }
 );

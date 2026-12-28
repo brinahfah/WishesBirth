@@ -1,5 +1,5 @@
 
-import { supabase } from "../config/supabase.js";
+import { supabasePublic } from "../config/supabase.js";
 
 // ======================================
 // RÉCUPÉRATION DES ÉLÉMENTS HTML
@@ -116,8 +116,21 @@ formulaire.addEventListener("submit", async (event) => {
     try {
 
         // Appel de la fonction PostgreSQL
-        const { data, error } = await supabase.rpc(
-            "envoyer_souhait",
+        const { data: { session } } =
+            await supabasePublic.auth.getSession();
+
+        if (session) {
+            const payload = JSON.parse(
+                atob(session.access_token.split(".")[1])
+            );
+
+            console.log("Session active :", true);
+            console.log("Rôle JWT utilisé :", payload.role);
+        } else {
+            console.log("Session active :", false);
+            console.log("Rôle JWT utilisé : anon");
+        }
+        const { data, error } = await supabasePublic.rpc("envoyer_souhait",
             {
                 p_nom: nom,
                 p_prenom: prenom,
