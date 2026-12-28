@@ -2345,12 +2345,13 @@ body {
     #ely-guide-character, #ely-guide-arrow { animation: none !important; }
 }
 
-/* TEST TEMPORAIRE : identifier les éléments intégrés */
 
-iframe,
-video,
-canvas,
-object,
-embed {
-    visibility: hidden !important;
+
+/* TEST DIAGNOSTIQUE SAFARI iOS */
+* {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    perspective: none !important;
+    transform: none !important;
 }
