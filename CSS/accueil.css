@@ -2352,7 +2352,8 @@ body {
     #ely-guide-character, #ely-guide-arrow { animation: none !important; }
 }
 
-/* TEST SAFARI : image de l'assistante */
+/* TEST SAFARI : image sans animation */
 #ely-guide-character {
-    display: none !important;
+    display: block !important;
+    animation: none !important;
 }
