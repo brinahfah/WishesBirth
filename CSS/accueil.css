@@ -2368,7 +2368,5 @@ body {
     #ely-guide-message { font-size: 11px; }
     .guide-link { margin-top: 12px; }
 }
-@media (prefers-reduced-motion: reduce) {
-    #ely-guide-character, #ely-guide-arrow { animation: none !important; }
-}
+
 
