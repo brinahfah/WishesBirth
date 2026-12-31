@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
             <div id="ely-guide-counter"></div>
         </div>`;
-    document.body.appendChild(guide);
+    //document.body.appendChild(guide);
 
     const arrow = document.createElement("div");
     arrow.id = "ely-guide-arrow";
