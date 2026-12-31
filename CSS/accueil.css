@@ -2310,11 +2310,31 @@ body {
 #ely-guide.is-open { display: grid; animation: guide-appear .25s ease both; }
 @keyframes guide-appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
+/* IMAGE DE L'ASSISTANTE VIRTUELLE */
+
 #ely-guide-character {
-    width: 100%; height: 145px; object-fit: contain; object-position: center bottom;
-    animation: guide-float 3s ease-in-out infinite;
+    position: relative;
+
+    width: 100%;
+    height: 145px;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    animation: guide-float-ios 3s ease-in-out infinite;
 }
-@keyframes guide-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+/* Animation sans transformation graphique */
+
+@keyframes guide-float-ios {
+    0%, 100% {
+        top: 0;
+    }
+
+    50% {
+        top: -5px;
+    }
+}
 
 .ely-guide-content { min-width: 0; }
 #ely-guide-title { margin: 0 0 7px; color: #102f75; font: 600 18px/1.3 "Playfair Display", serif; }
@@ -2352,8 +2372,3 @@ body {
     #ely-guide-character, #ely-guide-arrow { animation: none !important; }
 }
 
-/* TEST SAFARI : image sans animation */
-#ely-guide-character {
-    display: block !important;
-    animation: none !important;
-}
