@@ -1,29 +1,233 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>WishesBirth - Administration</title>
+    <meta name="theme-color" content="#101B50">
 
-    <link rel="stylesheet" href="./CSS/dashboard.css">
+    <title>Mon univers | WishesBirth</title>
 
-    <style>
-        body.verif-acces {
-            visibility: hidden;
-        }
-    </style>
-</head>
-
-<body class="verif-acces">
-
-    <h1>Bienvenue dans l'administration WishesBirth</h1>
-
-    <!-- Le contenu du dashboard sera ajouté ensuite -->
+    <link rel="stylesheet" href="../CSS/dashboard.css">
 
     <script type="module" src="../JS/admin/dashboard.js"></script>
+</head>
+
+<body class="dashboard-loading">
+
+    <main class="dashboard-content">
+
+        <!-- ==================================
+             EN-TÊTE
+        =================================== -->
+
+        <header class="dashboard-header">
+
+            <div class="brand">
+
+                <img
+                    src="../IMAGES/Monogramme calligraphique doré sur noir.png"
+                    alt="Logo ELY&BRI"
+                    class="logo"
+                >
+
+                <div class="brand-text">
+
+                    <span class="brand-name">ELY&BRI</span>
+
+                    <h1>WishesBirth</h1>
+
+                    <p>Un univers rempli de souvenirs précieux</p>
+
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                id="bouton-deconnexion"
+                class="logout-button"
+            >
+                <span>✧</span>
+                Déconnexion
+            </button>
+
+        </header>
+
+
+        <!-- ==================================
+             INTRODUCTION
+        =================================== -->
+
+        <section class="welcome-section">
+
+            <div class="welcome-decoration">✦ ✧ ✦</div>
+
+            <p class="welcome-small">UN PETIT COIN DE MAGIE</p>
+
+            <h2>Bienvenue dans ton univers !</h2>
+
+            <p class="welcome-description">
+                Chaque mot est un souvenir, chaque lettre
+                est une petite attention à conserver.
+            </p>
+
+            <div class="welcome-decoration bottom-decoration">
+                ✧ ───── ✦ ───── ✧
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             STATISTIQUES
+        =================================== -->
+
+        <section class="statistics-section">
+
+            <div class="section-title">
+
+                <span>✧</span>
+
+                <h2>Les trésors de WishesBirth</h2>
+
+                <span>✧</span>
+
+            </div>
+
+            <div class="statistics-grid">
+
+                <article class="stat-card guests-card">
+
+                    <div class="stat-decoration">✦</div>
+
+                    <div class="stat-icon">👑</div>
+
+                    <h3>Mes précieux invités</h3>
+
+                    <p
+                        id="nombre-invites"
+                        class="stat-number"
+                    >
+                        --
+                    </p>
+
+                    <span class="stat-caption">
+                        Personnes inscrites
+                    </span>
+
+                </article>
+
+
+                <article class="stat-card letters-card">
+
+                    <div class="stat-decoration">✧</div>
+
+                    <div class="stat-icon">💌</div>
+
+                    <h3>Mes lettres enchantées</h3>
+
+                    <p
+                        id="nombre-messages"
+                        class="stat-number"
+                    >
+                        --
+                    </p>
+
+                    <span class="stat-caption">
+                        Messages reçus
+                    </span>
+
+                </article>
+
+            </div>
+
+            <p
+                id="message-statistiques"
+                class="status-message"
+                role="status"
+            ></p>
+
+        </section>
+
+
+        <!-- ==================================
+             COLLECTION DES LETTRES
+        =================================== -->
+
+        <section class="messages-section">
+
+            <div class="collection-heading">
+
+                <div class="collection-title">
+
+                    <span class="collection-icon">✉</span>
+
+                    <div>
+
+                        <p class="collection-subtitle">
+                            UNE COLLECTION DE SOUVENIRS
+                        </p>
+
+                        <h2>La boîte aux merveilles</h2>
+
+                    </div>
+
+                </div>
+
+                <p class="collection-description">
+                    Clique sur une enveloppe pour découvrir
+                    le joli message qu'elle renferme.
+                </p>
+
+            </div>
+
+
+            <div class="collection-separator">
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+            </div>
+
+
+            <p
+                id="message-lettres"
+                class="status-message"
+                role="status"
+            >
+                Préparation de la collection...
+            </p>
+
+
+            <div
+                id="liste-lettres"
+                class="liste-lettres"
+            ></div>
+
+        </section>
+
+
+        <!-- ==================================
+             PIED DE PAGE
+        =================================== -->
+
+        <footer class="dashboard-footer">
+
+            <div class="footer-stars">✦ ✧ ✦ ✧ ✦</div>
+
+            <p>WishesBirth</p>
+
+            <span>Une création ELY&BRI</span>
+
+            <div class="footer-message">
+                Les plus beaux souvenirs sont ceux que l'on partage. ♡
+            </div>
+
+        </footer>
+
+    </main>
 
 </body>
 </html>

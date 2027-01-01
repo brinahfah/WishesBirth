@@ -1,0 +1,1125 @@
+
+/* ==========================================
+   WISHESBIRTH
+   UNIVERS FEERIQUE - DASHBOARD
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue-dark: #0c1746;
+    --blue-night: #101f59;
+    --blue-royal: #193b91;
+    --blue-light: #3156a8;
+
+    --gold: #d8b45d;
+    --gold-light: #f5df9c;
+
+    --white: #fffdf8;
+    --text-light: #f4edda;
+}
+
+/* ==========================================
+   FOND GENERAL
+========================================== */
+
+body {
+    min-height: 100vh;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: var(--white);
+
+    background:
+        radial-gradient(
+            ellipse at 50% 15%,
+            rgba(61, 93, 177, 0.45),
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 10% 70%,
+            rgba(204, 165, 75, 0.10),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 90% 40%,
+            rgba(204, 165, 75, 0.10),
+            transparent 25%
+        ),
+        var(--blue-dark);
+
+    overflow-x: hidden;
+}
+
+/* Petites étoiles décoratives */
+
+body::before {
+    content: "✦       ✧          ✦       ✧";
+
+    position: fixed;
+
+    top: 8%;
+    left: 0;
+
+    width: 100%;
+
+    color: rgba(245, 223, 156, 0.45);
+
+    font-size: 22px;
+
+    letter-spacing: 45px;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    animation: starsFloat 7s ease-in-out infinite;
+}
+
+body::after {
+    content: "✧        ✦          ✧";
+
+    position: fixed;
+
+    bottom: 8%;
+    right: 0;
+
+    width: 100%;
+
+    text-align: right;
+
+    color: rgba(245, 223, 156, 0.35);
+
+    font-size: 20px;
+
+    letter-spacing: 45px;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    animation: starsFloat 9s ease-in-out infinite reverse;
+}
+
+@keyframes starsFloat {
+
+    0%, 100% {
+        opacity: 0.4;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-10px);
+    }
+
+}
+
+/* ==========================================
+   PROTECTION AU CHARGEMENT
+========================================== */
+
+body.dashboard-loading .dashboard-content {
+    display: none;
+}
+
+.dashboard-content {
+    position: relative;
+
+    z-index: 1;
+
+    width: 100%;
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    padding: 30px 35px;
+}
+
+/* ==========================================
+   EN-TETE
+========================================== */
+
+.dashboard-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 18px 25px;
+
+    background: rgba(22, 43, 111, 0.75);
+
+    border: 1px solid rgba(216, 180, 93, 0.55);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.25),
+        inset 0 0 20px rgba(255, 255, 255, 0.04);
+
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+}
+
+.logo {
+    width: 70px;
+    height: 70px;
+
+    object-fit: contain;
+
+    border-radius: 50%;
+
+    border: 2px solid var(--gold);
+}
+
+.brand-name {
+    display: block;
+
+    color: var(--gold-light);
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 5px;
+}
+
+.brand-text h1 {
+    font-size: 25px;
+
+    color: var(--white);
+
+    letter-spacing: 1px;
+}
+
+.brand-text p {
+    color: #d5d9ec;
+
+    font-size: 12px;
+
+    margin-top: 5px;
+}
+
+/* ==========================================
+   BOUTON DECONNEXION
+========================================== */
+
+.logout-button {
+    padding: 12px 19px;
+
+    border: 1px solid var(--gold);
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: var(--gold-light);
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.logout-button:hover {
+    background: var(--gold);
+
+    color: var(--blue-dark);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 20px rgba(216, 180, 93, 0.3);
+}
+
+.logout-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   INTRODUCTION
+========================================== */
+
+.welcome-section {
+    text-align: center;
+
+    padding: 65px 15px 50px;
+
+    position: relative;
+}
+
+.welcome-decoration {
+    color: var(--gold);
+
+    letter-spacing: 12px;
+
+    font-size: 20px;
+
+    margin-bottom: 20px;
+}
+
+.welcome-small {
+    color: var(--gold-light);
+
+    letter-spacing: 5px;
+
+    font-size: 11px;
+
+    margin-bottom: 15px;
+}
+
+.welcome-section h2 {
+    color: var(--white);
+
+    font-size: clamp(26px, 4vw, 40px);
+
+    font-weight: normal;
+
+    text-shadow: 0 0 20px rgba(245, 223, 156, 0.25);
+
+    margin-bottom: 17px;
+}
+
+.welcome-description {
+    color: #d7dced;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+}
+
+.bottom-decoration {
+    margin-top: 25px;
+
+    margin-bottom: 0;
+
+    font-size: 13px;
+
+    letter-spacing: 7px;
+}
+
+/* ==========================================
+   TITRES DE SECTION
+========================================== */
+
+.section-title {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    margin-bottom: 28px;
+
+    color: var(--gold);
+}
+
+.section-title h2 {
+    font-size: 22px;
+
+    font-weight: normal;
+
+    text-align: center;
+
+    color: var(--white);
+}
+
+/* ==========================================
+   STATISTIQUES
+========================================== */
+
+.statistics-section {
+    padding: 25px 0 45px;
+}
+
+.statistics-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+
+    max-width: 800px;
+
+    margin: auto;
+}
+
+.stat-card {
+    position: relative;
+
+    overflow: hidden;
+
+    text-align: center;
+
+    padding: 30px 20px;
+
+    border: 1px solid var(--gold);
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(44, 75, 157, 0.85),
+            rgba(16, 31, 89, 0.95)
+        );
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.25),
+        inset 0 0 25px rgba(255, 255, 255, 0.04);
+
+    transition: transform 0.4s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px) rotateX(3deg);
+}
+
+.stat-decoration {
+    position: absolute;
+
+    top: 12px;
+    right: 18px;
+
+    color: var(--gold);
+
+    font-size: 23px;
+}
+
+.stat-icon {
+    font-size: 35px;
+
+    display: block;
+
+    margin-bottom: 13px;
+}
+
+.stat-card h3 {
+    color: var(--gold-light);
+
+    font-size: 16px;
+
+    font-weight: normal;
+
+    margin-bottom: 15px;
+}
+
+.stat-number {
+    color: var(--white);
+
+    font-size: 42px;
+
+    font-weight: bold;
+
+    text-shadow: 0 0 15px rgba(245, 223, 156, 0.3);
+
+    animation: numberAppear 0.8s ease;
+}
+
+@keyframes numberAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+.stat-caption {
+    display: block;
+
+    margin-top: 10px;
+
+    color: #cdd5ee;
+
+    font-size: 12px;
+}
+
+.status-message {
+    text-align: center;
+
+    color: #e4d8b6;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin: 15px 0;
+}
+
+/* ==========================================
+   COLLECTION DES LETTRES
+========================================== */
+
+.messages-section {
+    padding: 35px 0 50px;
+
+    border-top: 1px solid rgba(216, 180, 93, 0.3);
+}
+
+.collection-heading {
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.collection-title {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+}
+
+.collection-icon {
+    color: var(--gold);
+
+    font-size: 38px;
+}
+
+.collection-subtitle {
+    color: var(--gold-light);
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 7px;
+}
+
+.collection-title h2 {
+    font-size: 29px;
+
+    font-weight: normal;
+
+    color: var(--white);
+}
+
+.collection-description {
+    color: #d5d9ec;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin-top: 18px;
+}
+
+.collection-separator {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    color: var(--gold);
+
+    margin: 30px 0;
+
+    font-size: 18px;
+}
+
+/* ==========================================
+   GRILLE DES ENVELOPPES
+========================================== */
+
+.liste-lettres {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 55px 25px;
+
+    padding: 25px 10px 60px;
+}
+
+/* ==========================================
+   CARTE D'UNE LETTRE
+========================================== */
+
+.letter-card {
+    position: relative;
+
+    min-width: 0;
+
+    min-height: 350px;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    perspective: 1000px;
+
+    animation: envelopeAppear 0.7s ease both;
+}
+
+@keyframes envelopeAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* ==========================================
+   BOUTON ENVELOPPE
+========================================== */
+
+.envelope-trigger {
+    position: relative;
+
+    width: 100%;
+
+    height: 185px;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    perspective: 1000px;
+
+    z-index: 2;
+
+    font-family: inherit;
+}
+
+.envelope-trigger:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 7px;
+    border-radius: 12px;
+}
+
+.envelope {
+    position: absolute;
+
+    inset: 20px 0 0;
+
+    overflow: visible;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+        145deg,
+        #3156a8,
+        #17347f 70%,
+        #10245f
+    );
+
+    border: 1px solid var(--gold);
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.35),
+        inset 0 0 15px rgba(255, 255, 255, 0.08);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.envelope-trigger:hover .envelope {
+    transform: translateY(-7px) rotateX(5deg);
+
+    box-shadow:
+        0 20px 35px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(216, 180, 93, 0.18);
+}
+
+/* ==========================================
+   LETTRE A L'INTERIEUR
+========================================== */
+
+.letter-paper {
+    position: absolute;
+
+    left: 8%;
+
+    bottom: 0;
+
+    width: 84%;
+
+    min-height: 150px;
+
+    padding: 18px 14px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: 10px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fffef9,
+            #f2e8ce
+        );
+
+    color: #27366b;
+
+    border: 1px solid #d5bd80;
+
+    border-radius: 4px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+    z-index: 1;
+
+    transform: translateY(35px);
+
+    opacity: 0;
+
+    transition:
+        transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.4s ease;
+
+    pointer-events: none;
+}
+
+.letter-paper h3 {
+    font-size: 14px;
+
+    color: #98762e;
+
+    font-weight: normal;
+
+    text-align: center;
+}
+
+.letter-paper p {
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    text-align: center;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    max-height: 115px;
+
+    overflow-y: auto;
+
+    width: 100%;
+
+    color: #343c59;
+}
+
+.letter-date {
+    color: #927d4c;
+
+    font-size: 10px;
+
+    margin-top: auto;
+}
+
+/* ==========================================
+   RABAT DE L'ENVELOPPE
+========================================== */
+
+.envelope-flap {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        135deg,
+        #4569b5,
+        #1a3989
+    );
+
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+
+    transform-origin: top center;
+
+    transform: rotateX(0deg);
+
+    transition:
+        transform 0.65s ease,
+        opacity 0.3s ease;
+
+    z-index: 5;
+
+    backface-visibility: visible;
+}
+
+/* ==========================================
+   DEVANT DE L'ENVELOPPE
+========================================== */
+
+.envelope-pocket {
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        145deg,
+        #3155a2,
+        #17347f
+    );
+
+    clip-path: polygon(
+        0 100%,
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%
+    );
+
+    z-index: 4;
+
+    border-bottom: 1px solid var(--gold);
+}
+
+.envelope-name {
+    position: absolute;
+
+    top: 48%;
+
+    left: 5%;
+
+    width: 90%;
+
+    text-align: center;
+
+    color: var(--gold-light);
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    z-index: 6;
+
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+
+    pointer-events: none;
+}
+
+.envelope-hint {
+    position: absolute;
+
+    bottom: 12px;
+
+    left: 0;
+
+    width: 100%;
+
+    color: #e9d8a4;
+
+    font-size: 10px;
+
+    z-index: 7;
+
+    text-align: center;
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   SCEAU DORE
+========================================== */
+
+.envelope-seal {
+    position: absolute;
+
+    top: 65%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 33px;
+    height: 33px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        #f7e4a6,
+        #bd9137 75%
+    );
+
+    color: #795719;
+
+    border: 2px solid #f4dc9a;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+
+    z-index: 8;
+
+    font-size: 15px;
+
+    transition: opacity 0.3s ease;
+}
+
+/* ==========================================
+   ETAT OUVERT
+========================================== */
+
+.letter-card.is-open {
+    z-index: 10;
+}
+
+.letter-card.is-open .letter-paper {
+    transform: translateY(-155px);
+
+    opacity: 1;
+
+    z-index: 6;
+}
+
+.letter-card.is-open .envelope-flap {
+    transform: rotateX(180deg);
+
+    z-index: 3;
+}
+
+.letter-card.is-open .envelope-seal {
+    opacity: 0;
+}
+
+.letter-card.is-open .envelope-trigger:hover .envelope {
+    transform: none;
+}
+
+/* ==========================================
+   SUPPRESSION
+========================================== */
+
+.delete-letter-button {
+    position: absolute;
+
+    bottom: 5px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    padding: 9px 15px;
+
+    border: 1px solid rgba(255, 200, 200, 0.5);
+
+    border-radius: 20px;
+
+    background: rgba(138, 35, 54, 0.85);
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    z-index: 12;
+}
+
+.delete-letter-button:hover {
+    background: #b52e48;
+
+    transform: translateX(-50%) translateY(-2px);
+}
+
+.delete-letter-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ==========================================
+   PIED DE PAGE
+========================================== */
+
+.dashboard-footer {
+    text-align: center;
+
+    border-top: 1px solid rgba(216, 180, 93, 0.3);
+
+    padding: 35px 15px 20px;
+
+    margin-top: 25px;
+}
+
+.footer-stars {
+    color: var(--gold);
+
+    letter-spacing: 10px;
+
+    margin-bottom: 15px;
+}
+
+.dashboard-footer p {
+    color: var(--gold-light);
+
+    font-size: 20px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 7px;
+}
+
+.dashboard-footer span {
+    color: #d6dced;
+
+    font-size: 12px;
+}
+
+.footer-message {
+    margin-top: 20px;
+
+    color: #b9c3e2;
+
+    font-size: 12px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media screen and (max-width: 900px) {
+
+    .liste-lettres {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .dashboard-content {
+        padding: 15px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+
+        align-items: center;
+
+        text-align: center;
+    }
+
+    .brand {
+        flex-direction: column;
+    }
+
+    .brand-text h1 {
+        font-size: 23px;
+    }
+
+    .logout-button {
+        width: 100%;
+    }
+
+    .welcome-section {
+        padding: 45px 10px;
+    }
+
+    .welcome-description {
+        font-size: 13px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+    .stat-card {
+        padding: 25px 15px;
+    }
+
+    .collection-title {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .collection-title h2 {
+        font-size: 25px;
+    }
+
+    .collection-description {
+        font-size: 12px;
+    }
+
+    .liste-lettres {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .letter-card {
+        max-width: 360px;
+
+        width: 100%;
+
+        margin: auto;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

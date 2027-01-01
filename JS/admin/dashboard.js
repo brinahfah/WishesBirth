@@ -1,69 +1,568 @@
 
-/* ==========================================
-   WISHESBIRTH - PROTECTION DU DASHBOARD
-========================================== */
+/**
+ * ==========================================
+ * WISHESBIRTH
+ * TABLEAU DE BORD ADMINISTRATEUR
+ * ==========================================
+ */
 
 import { supabase } from "../config/supabase.js";
 
 // ==========================================
-// VERIFICATION DE L'ACCES ADMINISTRATEUR
+// ELEMENTS HTML
+// ==========================================
+
+const nombreInvites = document.getElementById("nombre-invites");
+
+const nombreMessages = document.getElementById("nombre-messages");
+
+const listeLettres = document.getElementById("liste-lettres");
+
+const messageStatistiques = document.getElementById(
+    "message-statistiques"
+);
+
+const messageLettres = document.getElementById(
+    "message-lettres"
+);
+
+const boutonDeconnexion = document.getElementById(
+    "bouton-deconnexion"
+);
+
+
+// ==========================================
+// VERIFICATION ADMINISTRATEUR
 // ==========================================
 
 async function verifierAccesAdministrateur() {
 
     try {
 
-        // 1. Vérifier si une session existe
-        const { data: sessionData, error: sessionError } =
-            await supabase.auth.getSession();
+        const { data, error } = await supabase.auth.getSession();
 
-        if (sessionError) {
-            throw sessionError;
+        if (error) {
+            throw error;
         }
 
-        const session = sessionData.session;
+        const session = data.session;
 
-        // 2. Si aucune session, redirection
-        if (!session) {
+        // Vérifier la connexion
+
+        if (!session || !session.user) {
+
             window.location.replace("./connexion.html");
-            return;
+
+            return false;
         }
 
-        // 3. Vérifier les droits administrateur
+        // Vérifier les droits administrateur
+
+        const { data: estAdmin, error: erreurAdmin } =
+            await supabase.rpc("est_administrateur");
+
+        if (erreurAdmin) {
+            throw erreurAdmin;
+        }
+
+        if (estAdmin !== true) {
+
+            await supabase.auth.signOut();
+
+            window.location.replace("./connexion.html");
+
+            return false;
+        }
+
+        // Accès autorisé
+
+        document.body.classList.remove("dashboard-loading");
+
+        return true;
+
+    } catch (error) {
+
+        console.error(
+            "Erreur de vérification administrateur :",
+            error
+        );
+
+        await supabase.auth.signOut();
+
+        window.location.replace("./connexion.html");
+
+        return false;
+    }
+
+}
+
+
+// ==========================================
+// CHARGEMENT DES STATISTIQUES
+// ==========================================
+
+async function chargerStatistiques() {
+
+    try {
+
+        messageStatistiques.textContent = "";
+
         const { data, error } = await supabase.rpc(
-            "est_administrateur"
+            "obtenir_statistiques"
         );
 
         if (error) {
             throw error;
         }
 
-        // 4. Refuser l'accès si l'utilisateur
-        // n'est pas administrateur
-        if (data !== true) {
-            window.location.replace("./connexion.html");
-            return;
+        // La fonction RETURNS TABLE renvoie un tableau
+
+        const statistiques = Array.isArray(data)
+            ? data[0]
+            : data;
+
+        if (!statistiques) {
+
+            throw new Error(
+                "Aucune statistique reçue."
+            );
         }
 
-        // 5. Autoriser l'affichage du dashboard
-        document.body.classList.remove("verif-acces");
+        nombreInvites.textContent =
+            statistiques.nombre_invites;
 
-        console.log("Accès administrateur autorisé.");
+        nombreMessages.textContent =
+            statistiques.nombre_lettres;
 
     } catch (error) {
 
         console.error(
-            "Erreur lors de la vérification des droits :",
+            "Erreur chargement statistiques :",
             error
         );
 
-        // En cas d'erreur, on refuse l'accès
-        window.location.replace("./connexion.html");
+        nombreInvites.textContent = "—";
+
+        nombreMessages.textContent = "—";
+
+        messageStatistiques.textContent =
+            "Impossible de charger les statistiques.";
+
     }
+
 }
 
+
 // ==========================================
-// LANCEMENT DE LA VERIFICATION
+// FORMATAGE DES DATES
 // ==========================================
 
-verifierAccesAdministrateur();
+function formaterDate(date) {
+
+    if (!date) {
+        return "Date non disponible";
+    }
+
+    const dateFormatee = new Date(date);
+
+    if (Number.isNaN(dateFormatee.getTime())) {
+        return "Date non disponible";
+    }
+
+    return new Intl.DateTimeFormat("fr-FR", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    }).format(dateFormatee);
+
+}
+
+
+// ==========================================
+// CREATION D'UNE ENVELOPPE
+// ==========================================
+
+function creerEnveloppe(lettre, index) {
+
+    // Création de la carte principale
+
+    const carte = document.createElement("article");
+
+    carte.className = "letter-card";
+
+    carte.style.animationDelay = `${index * 0.08}s`;
+
+    // ==================================
+    // PAPIER DE LA LETTRE
+    // ==================================
+
+    const papier = document.createElement("div");
+
+    papier.className = "letter-paper";
+
+    const titreLettre = document.createElement("h3");
+
+    titreLettre.textContent =
+        `Un mot de ${lettre.prenom}`;
+
+    const contenuLettre = document.createElement("p");
+
+    contenuLettre.textContent = lettre.message;
+
+    const dateLettre = document.createElement("span");
+
+    dateLettre.className = "letter-date";
+
+    dateLettre.textContent =
+        formaterDate(lettre.date_envoi);
+
+    papier.append(
+        titreLettre,
+        contenuLettre,
+        dateLettre
+    );
+
+    // ==================================
+    // ENVELOPPE
+    // ==================================
+
+    const boutonEnveloppe = document.createElement("button");
+
+    boutonEnveloppe.type = "button";
+
+    boutonEnveloppe.className = "envelope-trigger";
+
+    boutonEnveloppe.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    boutonEnveloppe.setAttribute(
+        "aria-label",
+        `Ouvrir la lettre de ${lettre.prenom} ${lettre.nom}`
+    );
+
+    const enveloppe = document.createElement("div");
+
+    enveloppe.className = "envelope";
+
+    // Rabat
+
+    const rabat = document.createElement("div");
+
+    rabat.className = "envelope-flap";
+
+    // Devant de l'enveloppe
+
+    const devant = document.createElement("div");
+
+    devant.className = "envelope-pocket";
+
+    // Nom de l'expéditeur
+
+    const nomExpediteur = document.createElement("span");
+
+    nomExpediteur.className = "envelope-name";
+
+    nomExpediteur.textContent =
+        `${lettre.prenom} ${lettre.nom}`;
+
+    // Sceau doré
+
+    const sceau = document.createElement("span");
+
+    sceau.className = "envelope-seal";
+
+    sceau.textContent = "✦";
+
+    // Indication
+
+    const indication = document.createElement("span");
+
+    indication.className = "envelope-hint";
+
+    indication.textContent = "Cliquer pour ouvrir";
+
+    enveloppe.append(
+        rabat,
+        devant,
+        nomExpediteur,
+        sceau,
+        indication
+    );
+
+    boutonEnveloppe.appendChild(enveloppe);
+
+    // ==================================
+    // OUVERTURE / FERMETURE
+    // ==================================
+
+    boutonEnveloppe.addEventListener("click", () => {
+
+        const estOuverte = carte.classList.toggle("is-open");
+
+        boutonEnveloppe.setAttribute(
+            "aria-expanded",
+            String(estOuverte)
+        );
+
+        indication.textContent = estOuverte
+            ? "Cliquer pour refermer"
+            : "Cliquer pour ouvrir";
+
+    });
+
+    // ==================================
+    // BOUTON DE SUPPRESSION
+    // ==================================
+
+    const boutonSupprimer = document.createElement("button");
+
+    boutonSupprimer.type = "button";
+
+    boutonSupprimer.className = "delete-letter-button";
+
+    boutonSupprimer.textContent = "✕ Supprimer cette lettre";
+
+    boutonSupprimer.addEventListener("click", async () => {
+
+        const confirmation = window.confirm(
+            `Voulez-vous vraiment supprimer la lettre de ${lettre.prenom} ${lettre.nom} ?\n\nL'expéditeur sera également supprimé.`
+        );
+
+        if (!confirmation) {
+            return;
+        }
+
+        await supprimerLettre(
+            lettre.id_lettre,
+            carte,
+            boutonSupprimer
+        );
+
+    });
+
+    // Assemblage final
+
+    carte.append(
+        papier,
+        boutonEnveloppe,
+        boutonSupprimer
+    );
+
+    return carte;
+
+}
+
+
+// ==========================================
+// CHARGEMENT DES LETTRES
+// ==========================================
+
+async function chargerLettres() {
+
+    listeLettres.replaceChildren();
+
+    messageLettres.textContent =
+        "Les souvenirs arrivent... ✨";
+
+    try {
+
+        const { data, error } = await supabase.rpc(
+            "obtenir_lettres"
+        );
+
+        if (error) {
+            throw error;
+        }
+
+        // Aucune lettre
+
+        if (!data || data.length === 0) {
+
+            messageLettres.textContent =
+                "Aucune lettre pour le moment. La boîte aux merveilles attend ses premiers souvenirs. 💌";
+
+            return;
+        }
+
+        messageLettres.textContent = "";
+
+        // Création des enveloppes
+
+        data.forEach((lettre, index) => {
+
+            const enveloppe = creerEnveloppe(
+                lettre,
+                index
+            );
+
+            listeLettres.appendChild(enveloppe);
+
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Erreur chargement des lettres :",
+            error
+        );
+
+        messageLettres.textContent =
+            "Impossible de récupérer les lettres. Veuillez réessayer.";
+
+    }
+
+}
+
+
+// ==========================================
+// SUPPRESSION D'UNE LETTRE
+// ==========================================
+
+async function supprimerLettre(
+    idLettre,
+    carte,
+    bouton
+) {
+
+    bouton.disabled = true;
+
+    bouton.textContent = "Suppression...";
+
+    try {
+
+        const { data, error } = await supabase.rpc(
+            "supprimer_lettre",
+            {
+                p_id_lettre: idLettre
+            }
+        );
+
+        if (error) {
+            throw error;
+        }
+
+        if (data !== true) {
+
+            throw new Error(
+                "Cette lettre n'existe plus."
+            );
+        }
+
+        // Retirer la carte de l'affichage
+
+        carte.style.transition = "opacity 0.3s ease";
+
+        carte.style.opacity = "0";
+
+        setTimeout(() => {
+
+            carte.remove();
+
+            if (listeLettres.children.length === 0) {
+
+                messageLettres.textContent =
+                    "La boîte aux merveilles est maintenant vide. 💌";
+
+            }
+
+        }, 300);
+
+        // Actualiser les statistiques
+
+        await chargerStatistiques();
+
+    } catch (error) {
+
+        console.error(
+            "Erreur suppression lettre :",
+            error
+        );
+
+        window.alert(
+            "Impossible de supprimer cette lettre. Veuillez réessayer."
+        );
+
+        bouton.disabled = false;
+
+        bouton.textContent = "✕ Supprimer cette lettre";
+
+    }
+
+}
+
+
+// ==========================================
+// DECONNEXION
+// ==========================================
+
+boutonDeconnexion.addEventListener("click", async () => {
+
+    const confirmation = window.confirm(
+        "Souhaites-tu vraiment te déconnecter ?"
+    );
+
+    if (!confirmation) {
+        return;
+    }
+
+    boutonDeconnexion.disabled = true;
+
+    boutonDeconnexion.textContent = "Déconnexion...";
+
+    try {
+
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+            throw error;
+        }
+
+        window.location.replace("./connexion.html");
+
+    } catch (error) {
+
+        console.error(
+            "Erreur déconnexion :",
+            error
+        );
+
+        boutonDeconnexion.disabled = false;
+
+        boutonDeconnexion.textContent = "✧ Déconnexion";
+
+        window.alert(
+            "La déconnexion n'a pas pu être effectuée."
+        );
+
+    }
+
+});
+
+
+// ==========================================
+// INITIALISATION DU DASHBOARD
+// ==========================================
+
+async function initialiserDashboard() {
+
+    const accesAutorise =
+        await verifierAccesAdministrateur();
+
+    if (!accesAutorise) {
+        return;
+    }
+
+    // Charger les données
+
+    await Promise.all([
+        chargerStatistiques(),
+        chargerLettres()
+    ]);
+
+}
+
+initialiserDashboard();
