@@ -179,6 +179,60 @@ function formaterDate(date) {
 
 }
 
+// ==========================================
+// FERMETURE FLUIDE D'UNE LETTRE
+// ==========================================
+
+function fermerLettre(carte) {
+
+    if (
+        !carte.classList.contains("is-open") ||
+        carte.classList.contains("is-closing")
+    ) {
+        return;
+    }
+
+    // Déclencher l'animation de fermeture
+
+    carte.classList.add("is-closing");
+
+    // Attendre la fin de l'animation
+
+    setTimeout(() => {
+
+        carte.classList.remove(
+            "is-open",
+            "is-closing"
+        );
+
+        const boutonEnveloppe =
+            carte.querySelector(".envelope-trigger");
+
+        const indication =
+            carte.querySelector(".envelope-hint");
+
+        if (boutonEnveloppe) {
+
+            boutonEnveloppe.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            boutonEnveloppe.focus();
+
+        }
+
+        if (indication) {
+
+            indication.textContent =
+                "Cliquer pour ouvrir";
+
+        }
+
+    }, 550);
+
+}
+
 
 // ==========================================
 // CREATION D'UNE ENVELOPPE
@@ -209,9 +263,66 @@ function creerEnveloppe(lettre, index) {
 
     const contenuLettre = document.createElement("p");
 
-    contenuLettre.textContent = lettre.message;
+    const messageOriginal = lettre.message || "";
+
+    contenuLettre.setAttribute("aria-label", messageOriginal);
+
+    // Découper le message en mots et espaces
+    const morceaux = messageOriginal.match(/\S+|\s+/g) || [];
+
+    let compteurMot = 0;
+
+    morceaux.forEach((morceau) => {
+
+        // Conserver les espaces entre les mots
+        if (/^\s+$/.test(morceau)) {
+
+            contenuLettre.appendChild(
+                document.createTextNode(morceau)
+            );
+
+            return;
+        }
+
+        const mot = document.createElement("span");
+
+        mot.className = "letter-word";
+
+        mot.textContent = morceau;
+
+        mot.style.animationDelay =
+            `${Math.min(compteurMot * 45, 1800)}ms`;
+
+        contenuLettre.appendChild(mot);
+
+        compteurMot++;
+
+    });
 
     const dateLettre = document.createElement("span");
+
+    // ==================================
+    // BOUTON FERMETURE
+    // ==================================
+
+    const boutonFermer = document.createElement("button");
+
+    boutonFermer.type = "button";
+
+    boutonFermer.className = "letter-close-button";
+
+    boutonFermer.textContent = "×";
+
+    boutonFermer.setAttribute(
+        "aria-label",
+        "Fermer la lettre"
+    );
+
+    boutonFermer.addEventListener("click", () => {
+
+        fermerLettre(carte);
+
+    });
 
     dateLettre.className = "letter-date";
 
@@ -219,9 +330,10 @@ function creerEnveloppe(lettre, index) {
         formaterDate(lettre.date_envoi);
 
     papier.append(
-        titreLettre,
-        contenuLettre,
-        dateLettre
+    boutonFermer,
+    titreLettre,
+    contenuLettre,
+    dateLettre
     );
 
     // ==================================
@@ -295,22 +407,32 @@ function creerEnveloppe(lettre, index) {
 
     boutonEnveloppe.appendChild(enveloppe);
 
-    // ==================================
+    // ==========================================
     // OUVERTURE / FERMETURE
-    // ==================================
+    // ==========================================
 
     boutonEnveloppe.addEventListener("click", () => {
 
-        const estOuverte = carte.classList.toggle("is-open");
+        const estOuverte =
+            carte.classList.contains("is-open");
+
+        if (estOuverte) {
+
+            fermerLettre(carte);
+
+            return;
+
+        }
+
+        carte.classList.add("is-open");
 
         boutonEnveloppe.setAttribute(
             "aria-expanded",
-            String(estOuverte)
+            "true"
         );
 
-        indication.textContent = estOuverte
-            ? "Cliquer pour refermer"
-            : "Cliquer pour ouvrir";
+        indication.textContent =
+            "Cliquer pour refermer";
 
     });
 
@@ -356,6 +478,28 @@ function creerEnveloppe(lettre, index) {
 
 }
 
+// ==========================================
+// FERMETURE AVEC LA TOUCHE ECHAP
+// ==========================================
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key !== "Escape") {
+        return;
+    }
+
+    const carteOuverte =
+        document.querySelector(
+            ".letter-card.is-open:not(.is-closing)"
+        );
+
+    if (carteOuverte) {
+
+        fermerLettre(carteOuverte);
+
+    }
+
+});
 
 // ==========================================
 // CHARGEMENT DES LETTRES

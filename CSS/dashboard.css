@@ -1123,3 +1123,602 @@ body.dashboard-loading .dashboard-content {
     }
 
 }
+
+
+/* ==========================================
+   OUVERTURE IMMERSIVE DE LA LETTRE
+========================================== */
+
+/* ==========================================
+   CARTE OUVERTE EN PLEIN ECRAN
+========================================== */
+
+.letter-card.is-open {
+    position: fixed !important;
+
+    inset: 0 !important;
+
+    z-index: 1000 !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 20px !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+
+    border: none !important;
+    box-shadow: none !important;
+
+    transform: none !important;
+
+    isolation: isolate;
+
+    animation: zoomCarte 0.4s ease forwards;
+}
+
+/* ==========================================
+   FOND SOMBRE DERRIERE LA LETTRE
+========================================== */
+
+.letter-card.is-open::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(3, 8, 35, 0.82);
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    animation: apparitionFond 0.4s ease forwards;
+}
+
+/* ==========================================
+   ENVELOPPE EN ARRIERE-PLAN
+========================================== */
+
+.letter-card.is-open .envelope-trigger {
+
+    position: absolute;
+
+    z-index: 1;
+
+    transform: scale(0.75);
+
+    opacity: 0.25;
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   FEUILLE AU PREMIER PLAN
+========================================== */
+
+.letter-card.is-open .letter-paper {
+
+    position: absolute !important;
+
+    top: 50% !important;
+    left: 50% !important;
+
+    bottom: auto !important;
+
+    width: min(680px, 88vw) !important;
+
+    min-height: 420px !important;
+
+    max-height: 78vh !important;
+    max-height: 78dvh !important;
+
+    padding: 45px 38px !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: center !important;
+
+    gap: 15px !important;
+
+    background: linear-gradient(
+        145deg,
+        #fffef9,
+        #f2e8ce
+    ) !important;
+
+    color: #27366b !important;
+
+    border: 1px solid #d5bd80 !important;
+
+    border-radius: 12px !important;
+
+    opacity: 1 !important;
+
+    z-index: 10 !important;
+
+    transform: translate(-50%, -50%) !important;
+
+    box-shadow:
+        0 0 35px rgba(255, 215, 120, 0.25),
+        0 25px 70px rgba(0, 0, 0, 0.35) !important;
+
+    overflow-y: auto !important;
+
+    pointer-events: auto !important;
+
+    animation: lettreZoom 0.55s ease forwards;
+}
+
+/* ==========================================
+   TITRE DE LA LETTRE
+========================================== */
+
+.letter-card.is-open .letter-paper h3 {
+
+    color: #98762e !important;
+
+    font-size: 23px;
+
+    text-align: center;
+
+    font-weight: normal;
+}
+
+/* ==========================================
+   MESSAGE : TOUJOURS LISIBLE
+========================================== */
+
+.letter-card.is-open .letter-paper p {
+
+    width: 100%;
+
+    max-height: none !important;
+
+    overflow: visible !important;
+
+    color: #343c59 !important;
+
+    font-size: 17px !important;
+
+    line-height: 1.9 !important;
+
+    text-align: center;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   DATE
+========================================== */
+
+.letter-card.is-open .letter-date {
+
+    color: #927d4c !important;
+
+    font-size: 12px;
+
+    margin-top: auto;
+}
+
+/* ==========================================
+   BOUTON SUPPRESSION
+========================================== */
+
+.letter-card.is-open .delete-letter-button {
+
+    z-index: 12;
+
+    bottom: 10px;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes apparitionFond {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@keyframes zoomCarte {
+
+    from {
+        opacity: 0.7;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@keyframes lettreZoom {
+
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .letter-card.is-open .letter-paper {
+
+        width: 91vw !important;
+
+        min-height: 350px !important;
+
+        max-height: 82vh !important;
+        max-height: 82dvh !important;
+
+        padding: 30px 22px !important;
+
+    }
+
+    .letter-card.is-open .letter-paper h3 {
+
+        font-size: 20px;
+
+    }
+
+    .letter-card.is-open .letter-paper p {
+
+        font-size: 15px !important;
+
+        line-height: 1.7 !important;
+
+    }
+
+}
+
+/* ==========================================
+   CARTE AU PREMIER PLAN
+========================================== */
+
+.letter-card.is-open {
+    z-index: 1000 !important;
+    isolation: auto !important;
+}
+
+.letter-card.is-open .letter-paper {
+    position: fixed !important;
+
+    top: 50% !important;
+    left: 50% !important;
+
+    z-index: 1005 !important;
+
+    opacity: 1 !important;
+
+    background: linear-gradient(
+        145deg,
+        #fffef9,
+        #f2e8ce
+    ) !important;
+
+    color: #27366b !important;
+
+    box-shadow:
+        0 0 35px rgba(255, 215, 120, 0.25),
+        0 25px 70px rgba(0, 0, 0, 0.35) !important;
+}
+
+
+/* ==========================================
+   WISHESBIRTH
+   ANIMATIONS DE LA LETTRE
+========================================== */
+
+/* ==========================================
+   APPARITION PROGRESSIVE DES MOTS
+========================================== */
+
+.letter-card.is-open .letter-word {
+
+    display: inline-block;
+
+    opacity: 0;
+
+    transform: translateY(12px);
+
+    animation: apparitionMot 0.45s ease forwards;
+
+}
+
+@keyframes apparitionMot {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+
+        filter: blur(3px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+        filter: blur(0);
+
+    }
+
+}
+
+/* ==========================================
+   BOUTON FERMETURE
+========================================== */
+
+.letter-close-button {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 18px;
+
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid rgba(152, 118, 46, 0.5);
+
+    border-radius: 50%;
+
+    background: rgba(216, 180, 93, 0.12);
+
+    color: #98762e;
+
+    font-size: 27px;
+
+    line-height: 1;
+
+    font-family: Georgia, serif;
+
+    cursor: pointer;
+
+    z-index: 20;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+
+}
+
+.letter-close-button:hover {
+
+    background: #d8b45d;
+
+    color: #fffef9;
+
+    transform: rotate(90deg);
+
+}
+
+.letter-close-button:focus-visible {
+
+    outline: 2px solid #98762e;
+
+    outline-offset: 4px;
+
+}
+
+/* ==========================================
+   ANIMATION DE FERMETURE
+========================================== */
+
+/* La feuille se replie doucement */
+
+.letter-card.is-closing .letter-paper {
+
+    animation: none !important;
+
+    opacity: 0 !important;
+
+    transform: translate(-50%, -43%) scale(0.85) !important;
+
+    filter: blur(5px);
+
+    transition:
+        opacity 0.55s ease,
+        transform 0.55s ease,
+        filter 0.55s ease !important;
+
+}
+
+/* Le fond sombre disparaît progressivement */
+
+.letter-card.is-closing::before {
+
+    animation: fondDisparition 0.55s ease forwards !important;
+
+}
+
+/* L'enveloppe revient doucement */
+
+.letter-card.is-closing .envelope-trigger {
+
+    animation: enveloppeRetour 0.55s ease forwards;
+
+}
+
+/* ==========================================
+   KEYFRAMES FERMETURE
+========================================== */
+
+@keyframes lettreFermeture {
+
+    from {
+
+        opacity: 1;
+
+        transform: translate(-50%, -50%) scale(1);
+
+        filter: blur(0);
+
+    }
+
+    to {
+
+        opacity: 0;
+
+        transform: translate(-50%, -43%) scale(0.85);
+
+        filter: blur(5px);
+
+    }
+
+}
+
+@keyframes fondDisparition {
+
+    from {
+
+        opacity: 1;
+
+    }
+
+    to {
+
+        opacity: 0;
+
+    }
+
+}
+
+@keyframes enveloppeRetour {
+
+    from {
+
+        opacity: 0.25;
+
+        transform: scale(0.75);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .letter-close-button {
+
+        top: 10px;
+
+        right: 10px;
+
+        width: 34px;
+
+        height: 34px;
+
+        font-size: 24px;
+
+    }
+
+}
+
+
+/* ==========================================
+   APPARITION FEERIQUE DES MOTS
+========================================== */
+
+.letter-card.is-open .letter-word {
+
+    display: inline-block;
+
+    opacity: 0;
+
+    transform: translateY(18px);
+
+    filter: blur(5px);
+
+    animation: apparitionMot 1.1s ease forwards;
+
+}
+
+@keyframes apparitionMot {
+
+    0% {
+
+        opacity: 0;
+
+        transform: translateY(18px);
+
+        filter: blur(5px);
+
+    }
+
+    60% {
+
+        opacity: 0.6;
+
+        filter: blur(2px);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+        filter: blur(0);
+
+    }
+
+}
